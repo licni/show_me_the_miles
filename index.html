@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#163e3d">
   <title>SHOW ME THE MILESTONE 樁號查詢</title>
   <link rel="stylesheet" href="vendor/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=2026-12-07b">
+  <link rel="stylesheet" href="style.css?v=2026-12-07d">
 </head>
 <body>
   <header>
@@ -16,6 +16,7 @@
   <main>
     <aside aria-label="道路里程查詢">
       <div class="result-panel" aria-label="查詢結果">
+        <div class="panel-title" aria-hidden="true"><span class="title-icon">⌕</span>查詢結果摘要</div>
         <div id="message" role="status" aria-live="polite" hidden></div>
         <div id="idle" class="empty-result"><span class="result-label">目前樁號</span><strong>尚未查詢</strong><p>貼上位置文字、按下定位，或點選地圖查詢。</p></div>
         <section id="result" aria-live="polite" hidden></section>
@@ -56,7 +57,7 @@
           <p>可貼整段來信，保留道路與里程或座標即可；多個位置／路段會列出供選擇。Enter辨識，Shift＋Enter換行。</p>
         </details>
         <details id="manual-entry">
-          <summary>手動選擇</summary>
+          <summary><span class="gear" aria-hidden="true">⚙</span> 進階選項</summary>
           <details id="coordinate-entry">
             <summary>輸入 TWD97 座標</summary>
             <form id="position-form">
