@@ -424,3 +424,6 @@ header::after{left:0;right:0;bottom:0;height:12px;opacity:1;background:linear-gr
  .stake-row dd,.stake-row dd .result-admin{font-size:12px}
  .row-number{font-size:15px}
 }
+/* 金色漸層字（黃色字一律加深色外框）與藍色路線徽章 */
+.stake-banner .stake-m{padding-right:.1em;color:transparent;background:linear-gradient(180deg,#fffbe2 0%,#ffe680 32%,#f7c531 58%,#e0a208 80%,#b97c00 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.4px #4a3000;text-shadow:none;filter:drop-shadow(0 2px 0 #0f3a31) drop-shadow(0 3px 5px #00000073)}
+.route-badge{background:linear-gradient(180deg,#4a8be0 0%,#1f5fb8 52%,#143f88 100%);box-shadow:0 0 0 1px #0d2f66,inset 0 1px 0 #ffffff66,0 3px 6px #0d2f6650}
