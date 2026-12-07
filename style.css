@@ -196,3 +196,77 @@ button:disabled{opacity:.45;cursor:wait}
 .history-time{flex:none;font-size:10px;font-weight:400;color:#6c7d71;font-variant-numeric:tabular-nums;white-space:nowrap}
 #history-clear{padding:7px 10px;font-size:12px;background:transparent;color:#8b4d24;border:1px solid #e6d3c4}
 #share-link{margin-top:8px}
+
+/* 版面調整：卡片化、深綠色系；避免陽光下不清楚的亮藍與亮黃 */
+:root{--ink:#17322d;--green:#1f5d52;--green-2:#2f7a68;--line:#d3dfd6;--paper:#ffffff;--mist:#f1f6f2}
+body{background:#eef3ef}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header::after{background:linear-gradient(var(--line),var(--line)) left center/100% 1px no-repeat,repeating-linear-gradient(90deg,#7f9d8e 0 1px,transparent 1px 12px)}
+.brand-chinese{border-left-color:#7f9d8e}
+.scope::before{background:var(--green-2)}
+footer{background:var(--paper);border-top-color:var(--line)}
+aside{background:#f6f8f5;border-right-color:var(--line)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green-2);outline-offset:2px}
+
+/* 查詢結果卡 */
+.result-panel{padding:0 0 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 2px 10px #1f5d5214;overflow:hidden}
+.panel-title{display:flex;align-items:center;gap:8px;padding:11px 14px;margin:0 0 12px;background:var(--green);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em}
+.title-icon{font-size:17px;line-height:1}
+#message,#idle,#result{margin-left:14px;margin-right:14px}
+#result{margin-left:0;margin-right:0;padding:0 14px}
+#message{margin-top:0}
+.result-main{margin-top:2px}
+.mileage{color:var(--ink)}
+.result-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.result-actions a,.result-actions button{flex-direction:column;gap:4px;min-height:58px;padding:8px 4px;font-size:12px;font-weight:650;border:1px solid var(--line);border-radius:10px;background:var(--mist);color:var(--green)}
+.result-actions a::before,.result-actions button::before{font-size:16px;line-height:1;color:var(--green-2)}
+.result-actions a[href*="google"]::before{content:"➤"}
+#copy::before{content:"🔗"}
+#copy-text::before{content:"⌖"}
+#show-coordinates::before{content:"☰"}
+.coordinates{background:var(--mist);border-radius:8px;padding:6px 8px;color:var(--ink)}
+.result-details summary{color:var(--green)}
+
+/* 定位與輸入區 */
+.tool{gap:12px}
+.quick-actions{grid-template-columns:minmax(0,1fr)}
+.quick-actions .primary{width:100%;min-height:50px;font-size:16px;border-radius:12px;background:var(--green)}
+.quick-actions .primary:hover{background:var(--green-2)}
+#live-toggle{width:100%;min-height:44px;border-radius:12px;background:var(--paper);color:var(--green);border:1px solid #b9cbbf}
+.secondary{border-radius:10px}
+#location-form>label,#location-form{color:var(--ink)}
+.location-input,select,input:not([type=checkbox]){border-color:#b9cbbf;border-radius:10px}
+#location-identify{border-radius:12px;min-height:46px}
+.hint{color:#58705f}
+
+/* 進階選項卡片 */
+#manual-entry{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:2px 12px;box-shadow:0 2px 10px #1f5d5210;color:var(--ink)}
+#manual-entry>summary{display:flex;align-items:center;gap:8px;padding:12px 0;font-size:15px;color:var(--green)}
+.gear{font-size:16px;line-height:1}
+#manual-entry>details{border:0;border-top:1px solid var(--line);padding:0}
+#manual-entry>details>summary,#coordinate-entry>summary{padding:12px 2px;font-size:14px;font-weight:650}
+#manual-entry>details>div,#manual-entry>details>form{padding-bottom:12px}
+#coordinate-entry>summary{color:var(--green)}
+#mile-manual>summary,#segment-manual>summary{color:var(--green)}
+#offset-tool{border-top:1px solid var(--line)}
+
+/* 按鈕統一 */
+.primary{background:var(--green)}
+.primary:hover{background:var(--green-2)}
+.secondary{background:var(--paper);color:var(--green);border:1px solid #b9cbbf}
+.secondary:hover{background:var(--mist)}
+
+/* 地圖控制項 */
+#home,#basemap,#load-roads,#manhole-toggle,#export-summary,#share-map,#road-status{border-radius:10px;border-color:#b9cbbf;color:var(--ink);background:#ffffffee}
+#manhole-toggle[aria-pressed=true],#live-toggle[aria-pressed=true]{color:#fff}
+#manhole-toggle[aria-pressed=true]{background:#6f3a8c;border-color:#6f3a8c}
+#live-toggle[aria-pressed=true]{background:#8a4a26;border-color:#8a4a26}
+
+@media(max-width:850px){
+ .panel-title{padding:8px 12px;font-size:13px;margin-bottom:8px}
+ #message,#idle,#result{margin-left:12px;margin-right:12px}
+ #result{padding:0 12px}
+ .result-panel{padding-bottom:8px}
+ .result-actions{gap:6px}
+ .result-actions a,.result-actions button{min-height:54px;font-size:12px}
+}
