@@ -413,7 +413,7 @@ function displayGps(p,follow=true){
 }
 if(navigator.geolocation)tracking=createLiveTracker({geo:navigator.geolocation,interval:0,
  onState(active,text){
-  $('live-toggle').textContent='GPS 藍點';$('live-toggle').setAttribute('aria-pressed',String(active));$('live-options').hidden=!active;
+  $('live-toggle').textContent='GPS 藍點';$('live-toggle').setAttribute('aria-pressed',String(active));$('live-options').hidden=!active;if(active)$('live-options').scrollIntoView({block:'nearest',behavior:'smooth'});
   $('live-status').textContent=active?'正在取得GPS，僅更新藍點，不自動查詢樁號。':text;
   if(!active){latestGps=null;gpsDot=null;gpsLayer?.clearLayers();if(/權限|無法/.test(text))message(text);}
  },
