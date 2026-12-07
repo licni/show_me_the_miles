@@ -307,6 +307,42 @@ function setupBaseMaps(){
     try{localStorage.setItem('milestone-basemap',select.value);}catch{}
   };
 }
+// 寬頻手孔圖層：預設關閉，第一次開啟才載入資料；以 Canvas 繪製以免節點過多。
+let manholeLayer=null,manholeOn=false,manholeBusy=false;
+const manholeToggle=$('manhole-toggle');
+async function loadManholes(){
+  const response=await fetch(new URL('./data/manholes.json?v=2026-12-07a',import.meta.url));
+  if(!response.ok)throw Error('手孔資料暫時無法載入。');
+  const {rows}=await response.json();
+  const renderer=L.canvas({padding:.5});
+  const group=L.layerGroup();
+  for(const [id,x,y] of rows){
+    const [lon,lat]=ll(x,y);
+    L.circleMarker([lat,lon],{renderer,radius:4,color:'#fff',weight:1,fillColor:'#7a3e9d',fillOpacity:.95,bubblingMouseEvents:false})
+      .bindPopup(`手孔 ${esc(id||'（未編號）')}<br>X ${x.toFixed(3)}　Y ${y.toFixed(3)}`,{autoPan:false})
+      .addTo(group);
+  }
+  return group;
+}
+function setManholeButton(on){
+  manholeToggle.setAttribute('aria-pressed',String(on));
+  manholeToggle.setAttribute('aria-label',on?'隱藏寬頻手孔':'顯示寬頻手孔');
+  manholeToggle.textContent='手孔';
+}
+async function setManholes(on){
+  manholeOn=on;
+  try{localStorage.setItem('milestone-manholes',on?'1':'0');}catch{}
+  setManholeButton(on);
+  if(!on){if(manholeLayer)map.removeLayer(manholeLayer);return;}
+  if(!manholeLayer){
+    if(manholeBusy)return;
+    manholeBusy=true;manholeToggle.disabled=true;manholeToggle.textContent='載入中';
+    try{manholeLayer=await loadManholes();}
+    catch(error){message(error.message||'手孔資料暫時無法載入。');manholeOn=false;}
+    finally{manholeBusy=false;manholeToggle.disabled=false;setManholeButton(manholeOn);}
+  }
+  if(manholeOn&&manholeLayer)map.addLayer(manholeLayer);
+}
 if(window.L){
   map=L.map('map',{zoomControl:true}).setView([22.49,120.62],10);
   setupBaseMaps();
@@ -319,6 +355,10 @@ if(window.L){
   });
   // Panning, zooming and GPS following must never fetch reference lines.
   $('load-roads').disabled=false;
+  manholeToggle.disabled=false;manholeToggle.onclick=()=>setManholes(!manholeOn);
+  let savedManholes=false;
+  try{savedManholes=localStorage.getItem('milestone-manholes')==='1';}catch{}
+  if(savedManholes)setManholes(true);else setManholeButton(false);
   $('home').onclick=()=>{$('live-follow').checked=false;map.fitBounds([[21.7,120],[23,121.5]],{padding:[12,12]});};
   map.on('dragstart',()=>{$('live-follow').checked=false;});
   map.on('movestart',hideRoadStatus);
@@ -328,6 +368,7 @@ if(window.L){
 }else{
   $('map').innerHTML='<p class="map-error">地圖暫時無法載入，仍可使用定位及座標查詢。</p>';
   $('home').disabled=true;
+  manholeToggle.disabled=true;
 }
 message('正在載入道路索引…','busy');
 try{
