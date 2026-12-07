@@ -229,7 +229,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,s
 
 /* 定位與輸入區 */
 .tool{gap:12px}
-.quick-actions{grid-template-columns:minmax(0,1fr)}
+.quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .quick-actions .primary{width:100%;min-height:50px;font-size:16px;border-radius:12px;background:var(--green)}
 .quick-actions .primary:hover{background:var(--green-2)}
 #live-toggle{width:100%;min-height:44px;border-radius:12px;background:var(--paper);color:var(--green);border:1px solid #b9cbbf}
