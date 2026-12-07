@@ -311,7 +311,7 @@ function setupBaseMaps(){
 let manholeLayer=null,manholeOn=false,manholeBusy=false;
 const manholeToggle=$('manhole-toggle');
 async function loadManholes(){
-  const response=await fetch(new URL('./data/manholes.json?v=2026-12-07a',import.meta.url));
+  const response=await fetch(new URL('./data/manholes.json?v=2026-12-07b',import.meta.url));
   if(!response.ok)throw Error('手孔資料暫時無法載入。');
   const {rows}=await response.json();
   const renderer=L.canvas({padding:.5});
@@ -319,7 +319,7 @@ async function loadManholes(){
   for(const [id,x,y] of rows){
     const [lon,lat]=ll(x,y);
     L.circleMarker([lat,lon],{renderer,radius:4,color:'#fff',weight:1,fillColor:'#7a3e9d',fillOpacity:.95,bubblingMouseEvents:false})
-      .bindPopup(`手孔 ${esc(id||'（未編號）')}<br>X ${x.toFixed(3)}　Y ${y.toFixed(3)}`,{autoPan:false})
+      .bindPopup(`手孔 ${esc(id||'（未編號）')}`,{autoPan:false})
       .addTo(group);
   }
   return group;
