@@ -356,3 +356,16 @@ header::after{left:0;right:0;bottom:0;height:12px;opacity:1;background:linear-gr
 #live-toggle[aria-pressed=true]{background:linear-gradient(180deg,#ffffff 0%,#eef5f0 55%,#e1ece5 100%);color:#1f5d52;border-color:var(--edge-light)}
 #live-toggle[aria-pressed=true]::after{background:radial-gradient(circle at calc(100% - 13px) 50%,#fff 0 9px,#cfe3d8 9.5px 11px,transparent 11.5px),linear-gradient(180deg,#134e42 0%,#2f9078 100%)}
 @media(max-width:850px){.quick-actions{padding:7px;gap:8px;border-radius:18px}.quick-actions .primary,#live-toggle{min-height:52px}.quick-actions .primary{font-size:16px}#live-toggle{padding:0 10px;font-size:13px}}
+
+/* 按鈕可讀性：取消硬切線，漸層範圍加大，文字加粗 */
+.primary,.quick-actions .primary,#location-identify{background:linear-gradient(180deg,#4aa88d 0%,#2f806d 40%,#1d5f50 75%,#164a40 100%);font-weight:800;letter-spacing:.04em;text-shadow:0 1px 2px #00000066;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -8px 10px -6px #00000033,0 3px 0 var(--edge),0 7px 12px #0f3a3142}
+.primary:hover,.quick-actions .primary:hover{background:linear-gradient(180deg,#55b398 0%,#36897a 40%,#226a5a 75%,#1a5245 100%)}
+.primary:active:not(:disabled){box-shadow:inset 0 1px 0 #ffffff40,inset 0 -4px 6px -4px #00000033,0 1px 0 var(--edge),0 2px 6px #0f3a3133}
+.secondary,.compact-actions button,#live-toggle,#live-toggle[aria-pressed=true]{background:linear-gradient(180deg,#ffffff 0%,#f1f7f3 40%,#dce9e1 100%);font-weight:700;box-shadow:inset 0 1px 0 #fff,inset 0 -8px 10px -6px #1f5d5222,0 2px 0 var(--edge-light),0 5px 9px #1f5d5218}
+#live-toggle,#live-toggle[aria-pressed=true]{font-weight:800}
+.secondary:active:not(:disabled){box-shadow:inset 0 1px 0 #fff,inset 0 -4px 6px -4px #1f5d5222,0 0 0 var(--edge-light),0 1px 3px #1f5d5218}
+.result-actions a,.result-actions button{background:linear-gradient(180deg,#fffcea 0%,#f2f8ef 45%,#dfece3 100%);font-weight:700;box-shadow:inset 0 1px 0 #ffffffd9,inset 0 -8px 10px -6px #1f5d5220,0 2px 0 #c3d5c9,0 5px 8px #1f5d5214}
+.result-actions a:hover,.result-actions button:hover{background:linear-gradient(180deg,#fff8d6 0%,#eaf4ea 45%,#d6e7dc 100%)}
+#home,#basemap,#load-roads,#manhole-toggle,#export-summary,#share-map,.scope{font-weight:700}
+#home,#basemap,#load-roads,#export-summary,#share-map{background:linear-gradient(180deg,#ffffff 0%,#f1f7f3 40%,#dce9e1 100%)}
+.alternatives button,.compact-actions button{font-weight:650}
