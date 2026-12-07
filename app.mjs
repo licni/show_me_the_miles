@@ -8,6 +8,16 @@ import {formatRoad,targetText,shareUrl,readShare,loadHistory,addHistory,clearHis
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const latlng=p=>[p[1],p[0]];
+// Small inline icons for the stake card; currentColor follows the label colour.
+const svgIcon=body=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const ICONS={
+  target:svgIcon('<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/>'),
+  pin:svgIcon('<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),
+  ruler:svgIcon('<path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l2 2M10 9.5l2 2M13 6.5l2 2"/>'),
+  info:svgIcon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'),
+  side:svgIcon('<path d="M4 7h13l-3-3M20 17H7l3 3"/>'),
+  gps:svgIcon('<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/><circle cx="12" cy="12" r="7.5"/>')
+};
 let ready=false,map,selection,markerLayer,accuracy=null,sequence=0;
 let mapSequence=0,roadLines=[],availableRoads=[],roadsBusy=false,roadStatusTimer=null;
 let gpsLayer=null,gpsDot=null,latestGps=null;
@@ -131,18 +141,20 @@ function showResult(r,road,input=null,choices=[],keepView=false){
   // 「複製連結」gives a Google Maps pin, which opens the map without starting navigation.
   const title=`${formatRoad(road)} ${mileageText}${r.side?'（'+r.side.label+'）':''}`,link=`https://www.google.com/maps?q=${coords[1].toFixed(6)},${coords[0].toFixed(6)}`;
   if(historyOn)remember(target,title);
-  const meta=[];
-  if(r.side)meta.push(esc(r.side.label)+'（側別示意）；'+esc(r.side.note)+' 導航與複製連結仍為原樁號位置。');
-  if(accuracy!==null)meta.push(`定位精度約 ±${Math.round(accuracy)} 公尺`);
-  if(input&&r.d!=null)meta.push(`${r.distanceKind==='endpoint'?'距最近資料端點':r.distanceKind==='mainline-offset'?'距主線對應位置':'水平投影距離'} ${r.d.toFixed(1)} 公尺`);
+  const rows=[];
+  if(Number.isFinite(areaM))rows.push(['pin','位置',areaMarkup(road,areaM)]);
+  if(r.side)rows.push(['side','側別',esc(r.side.label)+'（側別示意）；'+esc(r.side.note)+' 導航與複製連結仍為原樁號位置。']);
+  if(input&&r.d!=null)rows.push(['ruler',r.distanceKind==='endpoint'?'距最近資料端點':r.distanceKind==='mainline-offset'?'距主線對應位置':'水平投影距離',`<span class="row-number">${r.d.toFixed(1)}</span> 公尺`]);
+  if(accuracy!==null)rows.push(['gps','定位精度',`±<span class="row-number">${Math.round(accuracy)}</span> 公尺`]);
+  const note=!hasMileage?`<span class="result-unavailable">${endpoint?'顯示最近資料端點的樁號，尚無此位置的里程。':notices[r.notice]||'這條道路目前僅有參考線，尚無可用樁號。'}</span>`:description;
+  if(note)rows.push(['info','說明',note]);
+  const stake=hasMileage?r.m:endpoint?endpoint.m:null,[stakeKm,stakeM]=stake==null?[]:formatM(stake).split('+');
   $('idle').hidden=true;
   $('result').hidden=false;
   $('result').innerHTML=`
-    <span class="result-label">上次查詢結果</span>
-    <div class="result-main"><span class="route-name">${esc(formatRoad(road))}</span><strong class="mileage${hasMileage||endpoint?'':' unavailable'}">${hasMileage?`${exact?'':'<small>約</small>'}${formatM(r.m)}`:endpoint?`<small>最近樁號</small>${formatM(endpoint.m)}`:'暫無樁號'}</strong><span class="result-kind">${kind}</span></div>
-    ${Number.isFinite(areaM)?areaMarkup(road,areaM):''}
-    ${meta.length?`<p class="result-meta">${meta.join(' · ')}</p>`:''}
-    ${!hasMileage?`<p class="result-unavailable">${endpoint?'顯示最近資料端點的樁號，尚無此位置的里程。':notices[r.notice]||'這條道路目前僅有參考線，尚無可用樁號。'}</p>`:description?`<p class="result-meta">${description}</p>`:''}
+    <div class="stake-head"><span class="stake-label">${ICONS.target}目前樁號</span><span class="route-badge">${esc(formatRoad(road))}</span>${kind?`<span class="result-kind">${kind}</span>`:''}</div>
+    <div class="stake-banner${stake==null?' unavailable':''}"><strong class="mileage">${stake==null?'暫無樁號':`${hasMileage?(exact?'':'<small>約</small>'):'<small>最近樁號</small>'}<span class="stake-km">${stakeKm}</span><span class="stake-m">+${stakeM}</span>`}</strong></div>
+    ${rows.length?`<dl class="stake-rows">${rows.map(([icon,label,html])=>`<div class="stake-row"><dt><span class="row-icon">${ICONS[icon]}</span>${label}</dt><dd>${html}</dd></div>`).join('')}</dl>`:''}
     ${choicesMarkup(choices)}
     <div class="result-actions"><a href="https://www.google.com/maps/dir/?api=1&destination=${coords[1]},${coords[0]}" target="_blank" rel="noopener">導航 ↗</a><button id="copy" type="button">複製連結</button><button id="copy-text" type="button">地點座標</button><button id="show-coordinates" type="button" aria-expanded="false" aria-controls="result-coordinates">查看座標</button></div>
     <p id="result-coordinates" class="coordinates" hidden>TWD97 X：${point[0].toFixed(3)}　Y：${point[1].toFixed(3)}<br>經緯度：${coords[1].toFixed(6)}, ${coords[0].toFixed(6)}</p>`;
