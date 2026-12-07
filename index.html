@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#163e3d">
   <title>SHOW ME THE MILESTONE 樁號查詢</title>
   <link rel="stylesheet" href="vendor/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=2026-12-07g">
+  <link rel="stylesheet" href="style.css?v=2026-12-07i">
 </head>
 <body>
   <header>
@@ -33,8 +33,8 @@
       </div>
       <section class="tool" aria-label="查詢操作">
         <div class="quick-actions">
-          <button id="gps" class="primary" disabled><span aria-hidden="true">◎</span> 定位樁號</button>
-          <button id="live-toggle" class="secondary" disabled aria-pressed="false">顯示GPS藍點</button>
+          <button id="gps" class="primary" disabled><svg class="icon-target" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>定位樁號</button>
+          <button id="live-toggle" class="secondary" disabled aria-pressed="false">GPS 藍點</button>
         </div>
         <div id="live-options" hidden>
           <label class="check-row"><input id="live-follow" type="checkbox" checked> 地圖跟隨位置</label>
@@ -149,6 +149,6 @@
   </main>
   <footer>Designed by Super GG</footer>
   <script src="vendor/leaflet.js"></script>
-  <script type="module" src="app.mjs?v=2026-12-07b"></script>
+  <script type="module" src="app.mjs?v=2026-12-07c"></script>
 </body>
 </html>
