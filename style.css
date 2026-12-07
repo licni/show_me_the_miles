@@ -270,3 +270,23 @@ button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,s
  .result-actions{gap:6px}
  .result-actions a,.result-actions button{min-height:54px;font-size:12px}
 }
+
+/* 漸層：深綠為主，淡鵝黃只作底色（文字一律用深色，不用黃色字） */
+header{background:linear-gradient(180deg,#ffffff 0%,#edf5ef 100%)}
+footer{background:linear-gradient(180deg,#f3f8f4 0%,#e6f0e9 100%)}
+aside{background:linear-gradient(180deg,#f8faf7 0%,#e8f1eb 100%)}
+.result-panel{background:linear-gradient(180deg,#ffffff 0%,#f4f9f5 100%)}
+.panel-title{background:linear-gradient(135deg,#15453c 0%,#1f5d52 45%,#3a8571 100%);text-shadow:0 1px 1px #0000002e}
+.primary,.quick-actions .primary,#location-identify{background:linear-gradient(135deg,#17493f 0%,#1f5d52 50%,#34806b 100%);box-shadow:0 2px 6px #1f5d5238}
+.primary:hover,.quick-actions .primary:hover{background:linear-gradient(135deg,#1c5a4e 0%,#2a6f5f 50%,#3d917b 100%)}
+.secondary,#live-toggle,.compact-actions button{background:linear-gradient(180deg,#ffffff 0%,#eaf3ed 100%)}
+.secondary:hover{background:linear-gradient(180deg,#f6fbf7 0%,#dcebe1 100%)}
+.result-actions a,.result-actions button{background:linear-gradient(180deg,#fffbe3 0%,#eef6ef 100%);box-shadow:0 1px 3px #1f5d5218}
+.result-actions a:hover,.result-actions button:hover{background:linear-gradient(180deg,#fff6cc 0%,#e3f0e6 100%)}
+#message{padding:9px 11px;border-radius:10px;background:linear-gradient(180deg,#fff9dc 0%,#fff2c2 100%);border:1px solid #ecdca0;color:#5f3516}
+#message[data-tone="busy"]{color:#17493f}
+.coordinates{background:linear-gradient(180deg,#f4f9f5 0%,#e8f1eb 100%)}
+#manual-entry{background:linear-gradient(180deg,#ffffff 0%,#f1f7f3 100%)}
+#home,#basemap,#load-roads,#manhole-toggle,#export-summary,#share-map,#live-toggle,#road-status{background:linear-gradient(180deg,#ffffff 0%,#eaf3ed 100%)}
+#manhole-toggle[aria-pressed=true]{background:linear-gradient(135deg,#5d2f78 0%,#7e48a0 100%)}
+#live-toggle[aria-pressed=true]{background:linear-gradient(135deg,#7a3f1f 0%,#a05a30 100%)}
