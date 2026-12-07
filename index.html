@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#163e3d">
   <title>SHOW ME THE MILESTONE 樁號查詢</title>
   <link rel="stylesheet" href="vendor/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=2026-11-10c">
+  <link rel="stylesheet" href="style.css?v=2026-12-07a">
 </head>
 <body>
   <header>
@@ -123,6 +123,7 @@
         <option value="hybrid">影像＋路名</option>
       </select>
       <button id="load-roads" type="button" title="取得畫面內參考線" aria-label="取得畫面內參考線" disabled>參考線</button>
+      <button id="manhole-toggle" type="button" aria-pressed="false" title="顯示或隱藏寬頻手孔位置" aria-label="顯示寬頻手孔">手孔</button>
       <div id="road-status" hidden><p id="road-status-text" role="status" aria-live="polite"></p><button id="road-status-close" type="button" aria-label="關閉參考線提示">×</button></div>
       <details id="export-menu">
         <summary id="export-summary" aria-label="匯出示意圖">匯出 ▾</summary>
@@ -137,6 +138,6 @@
   </main>
   <footer>Designed by Super GG</footer>
   <script src="vendor/leaflet.js"></script>
-  <script type="module" src="app.mjs?v=2026-11-10c"></script>
+  <script type="module" src="app.mjs?v=2026-12-07a"></script>
 </body>
 </html>
