@@ -290,3 +290,34 @@ aside{background:linear-gradient(180deg,#f8faf7 0%,#e8f1eb 100%)}
 #home,#basemap,#load-roads,#manhole-toggle,#export-summary,#share-map,#live-toggle,#road-status{background:linear-gradient(180deg,#ffffff 0%,#eaf3ed 100%)}
 #manhole-toggle[aria-pressed=true]{background:linear-gradient(135deg,#5d2f78 0%,#7e48a0 100%)}
 #live-toggle[aria-pressed=true]{background:linear-gradient(135deg,#7a3f1f 0%,#a05a30 100%)}
+
+/* 頂部：斜切綠色品牌區、里程刻度與路線意象 */
+header{min-height:88px;padding:0 max(20px,env(safe-area-inset-right)) 0 0;align-items:stretch;gap:22px;border-bottom:0;overflow:hidden}
+header::after{left:0;right:0;bottom:0;height:12px;opacity:1;background:linear-gradient(#9db8a8,#9db8a8) left bottom/100% 1px no-repeat,repeating-linear-gradient(90deg,#9db8a8 0 1px,transparent 1px 10px) left bottom/100% 7px no-repeat}
+.brand{position:relative;z-index:2;align-self:stretch;gap:12px;padding:0 58px 0 max(22px,env(safe-area-inset-left));color:#fff;background:linear-gradient(135deg,#123f37 0%,#1f5d52 55%,#38846f 100%);clip-path:polygon(0 0,100% 0,calc(100% - 36px) 100%,0 100%)}
+.brand-pin{flex:none;width:30px;height:38px}
+.brand-english,.brand-english strong,.brand-kicker{color:#fff}
+.brand-chinese{display:flex;flex-direction:column;gap:3px;border-left:1px solid #ffffff80;padding-left:14px;color:#fff;line-height:1.2;letter-spacing:0}
+.brand-chinese strong{font-size:26px;font-weight:800;letter-spacing:.06em}
+.brand-chinese small{font-size:11px;font-weight:500;letter-spacing:.05em;opacity:.92}
+.header-ruler{position:relative;z-index:1;flex:1;min-width:0}
+.route-line{position:absolute;left:0;top:2px;width:100%;height:40px}
+.dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #5f9a86;transform:translate(-50%,-50%)}
+.dot-main{width:14px;height:14px;background:#2f7a68;border-color:#fff;box-shadow:0 0 0 2px #2f7a68}
+.tick-labels{position:absolute;left:0;right:0;bottom:17px;display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#3d5f52;font-variant-numeric:tabular-nums}
+.kp-badge{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:2px 12px;border-radius:999px;background:linear-gradient(135deg,#17493f,#2f7a68);color:#fff;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 2px 5px #1f5d5238}
+.kp-badge::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:6px;margin-left:-1px;background:#1f5d52}
+.scope{align-self:center;border:1px solid #b9cbbf;background:linear-gradient(180deg,#ffffff 0%,#e6f2ea 100%);color:#1f5d52;font-weight:650;font-size:13px;box-shadow:0 1px 4px #1f5d5218}
+.scope::before{background:var(--green-2)}
+@media(max-width:1100px){.tick-labels span:nth-child(even){display:none}.kp-badge{left:50%}}
+@media(max-width:850px){
+ header{min-height:62px;padding:0 max(12px,env(safe-area-inset-right)) 0 0;gap:8px}
+ header::after{height:10px}
+ .brand{gap:8px;padding:0 40px 0 max(12px,env(safe-area-inset-left));clip-path:polygon(0 0,100% 0,calc(100% - 24px) 100%,0 100%)}
+ .brand-pin{width:22px;height:28px}
+ .brand-kicker{font-size:7px;letter-spacing:.25em}.brand-english strong{font-size:19px}
+ .brand-chinese{padding-left:9px}.brand-chinese strong{font-size:17px;letter-spacing:.03em}.brand-chinese small{display:none}
+ .header-ruler{display:none}
+ .scope{margin-left:auto;font-size:10px;padding:6px 9px}
+}
+@media(max-width:360px){.brand-pin{display:none}.brand-english strong{font-size:16px}.brand-chinese strong{font-size:14px}.brand{padding-right:30px}}
