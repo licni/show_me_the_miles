@@ -26,16 +26,16 @@ jobs:
         id: check
         run: |
           hash=$(sha256sum data/manifest.json | cut -d' ' -f1)
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || ! unzip -p offline/GG_Milestone_Offline.zip GG_Milestone_Offline/VERSION.txt | grep -q "$hash"; then
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || ! unzip -p offline/GG_Milestone_Offline_v*.zip GG_Milestone_Offline/VERSION.txt | grep -q "$hash"; then
             echo "build=yes" >> "$GITHUB_OUTPUT"
           fi
       - name: 產生及驗證離線版
         if: steps.check.outputs.build == 'yes'
         run: node offline/build.mjs
-      - name: 更新固定下載檔
+      - name: 更新流水號及下載連結
         if: steps.check.outputs.build == 'yes'
         run: |
-          git add -- offline/GG_Milestone_Offline.zip
+          git add -A -- README.md offline/README.md 'offline/GG_Milestone_Offline_v*.zip'
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

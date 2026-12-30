@@ -1,8 +1,10 @@
 # GG 離線樁號
 
-**[下載 CAD 離線版 ZIP](https://github.com/licni/show_me_the_miles/raw/refs/heads/main/offline/GG_Milestone_Offline.zip)** · [安裝說明](GG_Milestone_Offline/INSTALL.txt) · [指令速查](GG_Milestone_Offline/README.txt)
+**[下載 CAD 離線版 ZIP](https://github.com/licni/show_me_the_miles/raw/refs/heads/main/offline/GG_Milestone_Offline_v001.zip)** · [安裝說明](GG_Milestone_Offline/INSTALL.txt) · [指令速查](GG_Milestone_Offline/README.txt)
 
 適用於 Windows 上的 progeCAD 2021、AutoCAD 2015。圖面單位採公尺，座標採 TWD97／TM2 121 分帶。
+
+ZIP 檔名中的 v001、v002 等流水號隨打包遞增。解壓後的資料夾名稱固定為 GG_Milestone_Offline。請從本頁上方下載最新版本。
 
 ## 更新電腦上的版本
 
