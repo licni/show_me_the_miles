@@ -6,6 +6,14 @@
 
 ZIP 檔名中的 v001、v002 等流水號隨打包遞增。解壓後的資料夾名稱固定為 GG_Milestone_Offline。請從本頁上方下載最新版本。
 
+## 第一次安裝時，第二個視窗要選什麼？
+
+1. 完整解壓 ZIP。在 CAD 輸入 `APPLOAD`，選取 `GG_Milestone_Offline\GG_COORD_MILE_OFFLINE.lsp`，按「載入」。
+2. **若立刻又跳出選檔視窗，即使沒有提示，也請選道路索引。** 回到剛才放 LSP 的資料夾，打開旁邊的 `data` 資料夾，選 `index.ggd`，按「開啟」。若已顯示「已載入」，可略過這一步。
+3. 看到「GG 離線樁號 2.8.4 已載入」後，輸入 `GGDIAG` 核對資料路徑，再輸入 `GG`。
+
+**找到兩個 index.ggd 時，以剛才載入的 LSP 位置為準。** 例如 LSP 在 `C:\GG_Milestone_Offline\`，就選 `C:\GG_Milestone_Offline\data\index.ggd`。不要選其他解壓副本或舊版備份中的同名檔。程式讀取成功後會記住位置。若選錯或按了取消，請重新載入正確的 LSP，並用 `GGDIAG` 確認。
+
 ## 更新電腦上的版本
 
 1. 關閉 CAD。把原本的 GG_Milestone_Offline 資料夾改名備份。若有自訂 DWG 範本，請另外留存。

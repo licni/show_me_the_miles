@@ -3,6 +3,10 @@
 在 progeCAD／AutoCAD 圖面上插入標記，自動查詢並填入 TWD97 座標與道路樁號。
 完全離線計算，不需網路。第一次安裝請先看 INSTALL.txt；CAD 內輸入 GGHELP 可看到與本說明相同的內容。
 
+【首次載入】
+APPLOAD 選 LSP 後，若立即再跳出選檔視窗，請回到剛才的 LSP 所在資料夾，
+進入 data，選 index.ggd。若有兩份，請選與該 LSP 同一套的資料，輸入 GGDIAG 核對路徑。
+
 【資料更新】
 本套件由 show_me_the_miles 網站道路資料產生。資料版本見 VERSION.txt。
 改道路段依交通部公告及國土測繪中心臺灣通用電子地圖推估，非實測。

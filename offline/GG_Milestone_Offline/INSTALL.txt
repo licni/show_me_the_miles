@@ -32,11 +32,18 @@
 1. 開啟 progeCAD（或 AutoCAD），開一張圖面。
 2. 在命令列輸入 APPLOAD 後按 Enter。
 3. 在對話框中選取資料夾內的 GG_COORD_MILE_OFFLINE.lsp，按「載入」。
-4. 命令列出現下面這行，就表示載入成功：
-       GG 離線樁號 2.8.4 已載入。輸入 GG＝插入標記，GGHELP＝使用說明。
-5. 若跳出選檔視窗要你指定資料（index），請選資料夾內的：
-       data\index.ggd
-   之後同一台電腦就會記住位置。
+4. 【注意】按「載入」後，可能立刻又跳出一個選檔視窗，即使沒有提示也屬正常。
+   這次要選道路索引。若已看到「已載入」，請直接跳到第 5 步。
+   回到剛才選 LSP 的資料夾 → 打開 data → 選 index.ggd → 按「開啟」。
+
+   若看到兩個 index.ggd，請對照完整路徑，兩個檔案必須來自同一份解壓資料夾。
+   例如第一次選  C:\GG_Milestone_Offline\GG_COORD_MILE_OFFLINE.lsp
+       第二次選  C:\GG_Milestone_Offline\data\index.ggd
+   不要選舊版備份、其他解壓副本中的同名檔，也不要再選一次 LSP。
+
+5. 命令列出現「GG 離線樁號 2.8.4 已載入」後，輸入 GGDIAG 核對資料路徑。
+   程式讀取索引成功後會記住位置。若按了取消或選錯，請從第 2 步重新載入，
+   再用 GGDIAG 確認目前路徑。
 
 6. 讓每次開圖自動載入（建議）：
    在同一個 APPLOAD 對話框中，把 GG_COORD_MILE_OFFLINE.lsp 加入「啟動組」

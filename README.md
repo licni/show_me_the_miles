@@ -6,7 +6,7 @@
 
 **[下載 CAD 離線版 ZIP](https://github.com/licni/show_me_the_miles/raw/refs/heads/main/offline/GG_Milestone_Offline_v001.zip)** · [安裝與更新](offline/README.md)
 
-現場查樁請開啟網站。使用 progeCAD 或 AutoCAD 時，可下載上方 ZIP，解壓後以 APPLOAD 載入中文 LSP，輸入 GG 插入標記。更新時請整包替換。
+現場查樁請開啟網站。使用 progeCAD 或 AutoCAD 時，可下載上方 ZIP，解壓後以 APPLOAD 載入中文 LSP。若立刻跳出第二個選檔視窗，請從剛才 LSP 所在的資料夾進入 `data`，選 `index.ggd`。看到「已載入」後，輸入 GG 插入標記。更新時請整包替換。
 
 ## 功能
 
