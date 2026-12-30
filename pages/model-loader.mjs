@@ -58,7 +58,7 @@ export function createModelLoader({baseURL=new URL('../',import.meta.url),fetch:
   }
  }
  async function manifest(){
-  if(!manifestPromise)manifestPromise=readJSON(gzip?'data/manifest.json.gz?v=shards-2':'data/manifest.json?v=shards-2',gzip).then(m=>{
+  if(!manifestPromise)manifestPromise=readJSON(gzip?'data/manifest.json.gz?v=shards-3':'data/manifest.json?v=shards-3',gzip).then(m=>{
    if(![1,2].includes(m.schema)||!Array.isArray(m.roads)||!m.cells)throw Error('網站資料版本不符，請重新整理。');
    return m;
   }).catch(error=>{manifestPromise=null;throw error;});

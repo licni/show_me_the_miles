@@ -1,4 +1,4 @@
-import {apiFetch} from './pages/client.mjs?v=shards-2';
+import {apiFetch} from './pages/client.mjs?v=shards-3';
 import {tm,ll,formatM} from './coordinates.mjs';
 import {recognizeInput,offsetLocation,createLiveTracker} from './location-tools.mjs';
 import {exportMapImage,saveBlob} from './map-export.mjs';
@@ -80,10 +80,11 @@ function dot(xy,color,text,r=7){
   return L.circleMarker(latlng(ll(...xy)),{radius:r,color:'#fff',weight:2,fillColor:color,fillOpacity:1}).bindPopup(text,{autoPan:false,className:'map-point-popup',offset:[0,-12]}).addTo(selection);
 }
 const nearbyEndpoint=r=>!Number.isFinite(r.m)&&Number.isFinite(r.nearbyEndpoint?.m)?r.nearbyEndpoint:null;
-const exactMarker=r=>!!r.marker&&!r.marker.corrected;
+const exactMarker=r=>!!r.marker&&!r.marker.corrected&&!r.routeEstimate;
 const mileageLabel=r=>Number.isFinite(r.m)?`${exactMarker(r)?'':'約'}${formatM(r.m)}`:nearbyEndpoint(r)?`最近樁號 ${formatM(r.nearbyEndpoint.m)}`:'暫無樁號';
 function resultPresentation(r,road=r.road){
   if(!Number.isFinite(r.m))return {kind:nearbyEndpoint(r)?'資料端點附近':r.notice==='gap'?'資料缺口':r.distanceKind==='endpoint'?'資料端點':'僅參考線',description:''};
+  if(r.routeEstimate)return {kind:"公告里程推估",description:r.note};
   if(r.marker?.corrected)return {kind:'修正樁位',description:'來源表此樁座標與前後樁號矛盾，改依道路中心線及同向前後樁位置推估。'};
   if(r.marker)return {kind:'資料點',description:''};
   if(r.sourceKind==='province-centerline')return {kind:r.centerlineExtrapolation?'中心線末段推估':'共用中心線推估',description:r.centerlineExtrapolation?'依同道路既有樁位校準，沿道路中心線推估末段樁號。':'雙向共用道路中心線與樁號，橫向偏移不加入里程。'};
@@ -618,7 +619,7 @@ $('coverage-road').onchange=async()=>{
  try{
   const response=await apiFetch('/api/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'coverage',road})}),data=await response.json();
   if(id!==coverageSequence)return;if(!response.ok)throw Error(data.error||'讀取失敗');
-  const r=data.coverage;$('coverage-status').textContent=`${formatRoad(road)} 原樁範圍 ${formatM(r.min)}～${formatM(r.max)}。${r.note}`;
+  const r=data.coverage;$('coverage-status').textContent=`${formatRoad(road)} 資料範圍 ${formatM(r.min)}～${formatM(r.max)}。${r.note}`;
   const overview=document.createElement('p');overview.textContent=r.gapCount?`共有 ${r.gapCount} 處線形缺口／歧義${r.truncated?'，顯示前60處':''}。`:'此資料範圍未發現路段線形缺口。';$('coverage-result').append(overview);
   for(const [m,name] of [[r.min,'最小里程'],[r.max,'最大里程']]){const b=document.createElement('button');b.type='button';b.className='coverage-gap';b.textContent=`定位${name} ${formatM(m)}`;b.onclick=()=>selectTextLocation({kind:'point',road,m});$('coverage-result').append(b);}
   for(const g of r.gaps){const b=document.createElement('button');b.type='button';b.className='coverage-gap';b.textContent=`${formatM(g.from)}～${formatM(g.to)}：${g.reason}`;b.onclick=()=>{const from=Math.max(r.min,Math.floor(g.from)-50),to=Math.min(r.max,Math.ceil(g.to)+50);if(to>from&&to-from<=50000)drawSegment(road,from,to);else message('缺口範圍過長，請在里程路段分段查看。');};$('coverage-result').append(b);}

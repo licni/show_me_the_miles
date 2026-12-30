@@ -1,4 +1,4 @@
-import {createQueryService} from '../engine/query-service.mjs';
+import {createQueryService} from '../engine/query-service.mjs?v=shards-3';
 
 export function createPagesAPI(loader){
  return async function api(path,options={}){

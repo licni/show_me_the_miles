@@ -27,6 +27,8 @@ function output(r,road){
   result.note='由有效資料端點沿同一道路線形或穩定末端方向短距離延伸，並非實測樁位；路口請確認所選道路。 '+countyNote;
  }
  if(r.marker?.sourceKind==='county50'||(r.line&&isCountyLine(r.line))){result.sourceKind=r.sourceKind||r.line?.sourceKind||'county50';result.note=r.marker?countyNote:(result.sourceKind==='county-road-shape-estimate'?countyRoadShapeNote:result.sourceKind==='county-bend-estimate'?countyBendEstimateNote:result.sourceKind==='county-gap-estimate'?countyGapEstimateNote:countyEstimateNote)+' '+countyNote;}
+ const adjusted=r.marker?.estimated||r.refs?.some(a=>a.marker?.estimated);
+ if(adjusted){result.routeEstimate=true;result.method="公告里程推估";result.note=model.roadCoverage[road].note;}
  if(r.line?.xy){const s=r.s??project(r.xy,r.line.xy).s;result.line={road:r.line.road,ll:localGeometry(r.line,s).map(p=>ll(...p))};}
  return result;
 }

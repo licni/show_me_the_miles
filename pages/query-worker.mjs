@@ -1,5 +1,5 @@
-import {createModelLoader} from './model-loader.mjs?v=shards-2';
-import {createPagesAPI} from './query-api.mjs';
+import {createModelLoader} from './model-loader.mjs?v=shards-3';
+import {createPagesAPI} from './query-api.mjs?v=shards-3';
 const api=createPagesAPI(createModelLoader());
 self.onmessage=async({data})=>{
  const {id,path,options}=data;
